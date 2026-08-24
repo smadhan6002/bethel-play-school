@@ -1,0 +1,9 @@
+﻿User-agent: *
+Allow: /
+
+# Block unimportant asset paths from wasting crawl budget
+Disallow: /src/
+Disallow: /node_modules/
+
+# Sitemap location
+Sitemap: https://blossombudplay.vercel.app/sitemap.xml

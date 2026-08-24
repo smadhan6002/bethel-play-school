@@ -1,0 +1,134 @@
+/* ====== ADDED CUSTOM STYLES FOR NEW SECTIONS ====== */
+.learning-exp__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.learning-exp__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 400px;
+}
+
+.learning-exp__content {
+  padding: 3rem 3rem 3rem 0;
+}
+
+.learning-exp__content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.learning-exp__list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+}
+
+.learning-exp__list li {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.learning-exp__list li::before {
+  content: "✨";
+  font-size: 1.2rem;
+}
+
+/* Facilities */
+.facilities {
+  padding: var(--section-py) 0;
+  background: var(--color-bg);
+}
+
+.facilities__card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.facilities__image {
+  position: relative;
+  height: 100%;
+  min-height: 400px;
+}
+
+.facilities__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.facilities__badge {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-full);
+}
+
+.facilities__content {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.facilities__content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.facilities__content p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .learning-exp__inner, .facilities__card {
+    grid-template-columns: 1fr;
+  }
+  .learning-exp__content {
+    padding: 2rem;
+  }
+  .learning-exp__image img, .facilities__image {
+    min-height: 300px;
+  }
+}
+
+/* ============================================================
+   DARK THEME — Home Extra Sections
+   ============================================================ */
+[data-theme="dark"] .learning-exp__inner {
+  background: var(--color-card);
+  border: 1px solid rgba(139,92,246,0.12);
+}
+
+[data-theme="dark"] .facilities {
+  background: var(--color-bg);
+}
+
+[data-theme="dark"] .facilities__card {
+  background: var(--color-card);
+  border: 1px solid rgba(139,92,246,0.12);
+}
+

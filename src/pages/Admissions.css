@@ -1,0 +1,69 @@
+.admissions-hero .page-hero__inner h1 { max-width: 700px; }
+
+.admissions-hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+  .admissions-hero__actions {
+    flex-direction: row;
+  }
+  .admissions-hero__actions .btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    min-width: 140px;
+  }
+}
+
+.admissions-main {
+  padding: var(--section-py) 0;
+  background: var(--color-bg);
+}
+
+.admissions-main__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Form card */
+.admissions-main__form-card {
+  width: 100%;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  padding: 3rem;
+  box-shadow: var(--shadow-card);
+}
+
+.admissions-main__form-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.admissions-main__form-header h2 { margin-bottom: 0.5rem; font-size: 1.8rem; }
+.admissions-main__form-header p { font-size: 1rem; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .admissions-main__form-card { padding: 1.5rem; }
+}
+
+/* ============================================================
+   DARK THEME OVERRIDES — Admissions
+   ============================================================ */
+[data-theme="dark"] .admissions-main {
+  background: var(--color-bg);
+}
+
+[data-theme="dark"] .admissions-main__form-card {
+  background: var(--color-card);
+  border: 1px solid rgba(139,92,246,0.15);
+}
+
+

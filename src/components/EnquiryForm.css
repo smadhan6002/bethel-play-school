@@ -1,0 +1,182 @@
+.enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.enquiry-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.enquiry-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.enquiry-form__field label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.enquiry-form__field label span {
+  color: var(--color-primary);
+}
+
+.enquiry-form__field input,
+.enquiry-form__field select,
+.enquiry-form__field textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+  width: 100%;
+}
+
+.enquiry-form__field input:focus,
+.enquiry-form__field select:focus,
+.enquiry-form__field textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255,123,84,0.15);
+}
+
+.enquiry-form__field input[aria-invalid="true"],
+.enquiry-form__field select[aria-invalid="true"] {
+  border-color: #e53935;
+}
+
+.enquiry-form__field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.enquiry-form__field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%236b6b6b' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.enquiry-form__error {
+  color: #c62828;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.enquiry-form__submit {
+  align-self: flex-start;
+  min-width: 180px;
+  justify-content: center;
+}
+
+.enquiry-form__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Success state */
+.enquiry-form__success {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #FFF5EE, #FFF0E8);
+  border-radius: var(--radius-card);
+  border: 1.5px solid rgba(255,123,84,0.15);
+}
+
+.enquiry-form__success-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.enquiry-form__success h3 {
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+  font-size: 1.4rem;
+}
+
+.enquiry-form__success p {
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.enquiry-form__success-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.enquiry-form__success-reset {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  padding: 0.5rem 1.25rem;
+}
+
+.enquiry-form__success-reset:hover {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .enquiry-form__row { grid-template-columns: 1fr; }
+  .enquiry-form__submit { width: 100%; }
+  .enquiry-form__success-actions { flex-direction: column; }
+  .enquiry-form__success-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* ============================================================
+   DARK THEME — EnquiryForm
+   ============================================================ */
+[data-theme="dark"] .enquiry-form__field label {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .enquiry-form__field input,
+[data-theme="dark"] .enquiry-form__field select,
+[data-theme="dark"] .enquiry-form__field textarea {
+  background: #0B0B0F;
+  border-color: rgba(255,255,255,0.1);
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .enquiry-form__field input::placeholder,
+[data-theme="dark"] .enquiry-form__field textarea::placeholder {
+  color: var(--color-text-light);
+}
+
+[data-theme="dark"] .enquiry-form__field input:focus,
+[data-theme="dark"] .enquiry-form__field select:focus,
+[data-theme="dark"] .enquiry-form__field textarea:focus {
+  border-color: #8B5CF6;
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.18);
+}
+
+[data-theme="dark"] .enquiry-form__success {
+  background: linear-gradient(135deg, #1A1724, #111118);
+  border-color: rgba(139,92,246,0.2);
+}
+
+[data-theme="dark"] .enquiry-form__success h3,
+[data-theme="dark"] .enquiry-form__success p {
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .enquiry-form__error {
+  color: #f87171;
+}
+
+

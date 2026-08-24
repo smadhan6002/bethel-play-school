@@ -1,0 +1,125 @@
+/* ============================================================
+   FLOATING SOCIAL BUTTONS — FloatingSocialButtons.css
+   Fixed bottom-right stack: Instagram above WhatsApp
+   ============================================================ */
+
+/* ── Container stack ───────────────────────────────────────────── */
+.fsb-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;           /* above normal content, below modals/lightboxes */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  /* prevent any accidental overflow */
+  pointer-events: none;   /* let children receive events */
+}
+
+/* ── Individual button ─────────────────────────────────────────── */
+.fsb-btn {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+  /* Focus ring for keyboard users */
+  outline-offset: 3px;
+}
+
+.fsb-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+}
+
+/* Hover: subtle lift + deeper shadow (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  .fsb-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Active tap feedback */
+.fsb-btn:active {
+  transform: scale(0.95);
+}
+
+/* ── WhatsApp colours ──────────────────────────────────────────── */
+.fsb-btn--whatsapp {
+  background: #25d366;
+}
+
+.fsb-btn--whatsapp:hover {
+  background: #1da851;
+}
+
+/* ── Instagram gradient ────────────────────────────────────────── */
+.fsb-btn--instagram {
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%, #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%);
+}
+
+/* ============================================================
+   MOBILE — visible above MobileActionBar (≤ 900px)
+   MobileActionBar height ≈ 68px + safe-area. We add comfortable
+   clearance so no overlap occurs.
+   ============================================================ */
+@media (max-width: 900px) {
+  .fsb-stack {
+    right: 16px;
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .fsb-btn {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* Extra small screens (≤ 375px) */
+@media (max-width: 375px) {
+  .fsb-stack {
+    right: 12px;
+    bottom: 16px;
+  }
+
+  .fsb-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ============================================================
+   DARK THEME — no colour changes needed for brand icons,
+   but deepen the shadow slightly for visibility on dark bg.
+   ============================================================ */
+[data-theme="dark"] .fsb-btn {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .fsb-btn:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* ============================================================
+   Respect reduced-motion preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .fsb-btn {
+    transition: none;
+  }
+}

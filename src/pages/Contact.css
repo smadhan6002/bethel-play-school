@@ -1,0 +1,303 @@
+/* ============================================================
+   CONTACT — QUICK BAR
+   ============================================================ */
+.contact-quick-bar {
+  background: var(--color-bg-section);
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-quick-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .contact-quick-bar__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-quick-bar__inner .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   CONTACT — BRANCHES SECTION
+   ============================================================ */
+.contact-branches {
+  padding: var(--section-py) 0;
+  background: var(--color-bg);
+}
+
+.contact-branches__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-branches__header .section-tag {
+  margin-bottom: 1rem;
+}
+
+.contact-branches__header h2 {
+  margin-bottom: 0.75rem;
+}
+
+.contact-branches__header p {
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   BRANCHES GRID — 2 columns desktop, 1 on mobile
+   ============================================================ */
+.contact-branches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ============================================================
+   CONTACT BRANCH CARD
+   ============================================================ */
+.contact-branch-card {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid var(--color-border);
+  overflow: hidden;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-branch-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+[data-theme="dark"] .contact-branch-card {
+  border-color: rgba(139,92,246,0.18);
+}
+
+[data-theme="dark"] .contact-branch-card:hover {
+  border-color: rgba(139,92,246,0.4);
+  box-shadow: 0 12px 40px rgba(139,92,246,0.12);
+}
+
+/* Badge header */
+.contact-branch-card__badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1rem 1.75rem;
+}
+
+[data-theme="dark"] .contact-branch-card__badge {
+  background: linear-gradient(135deg, #7C3AED, #A855F7);
+}
+
+/* Info rows */
+.contact-branch-card__info {
+  padding: 1.75rem 1.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-branch-card__info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-branch-card__info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-branch-card__info-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact-branch-card__info-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-branch-card__info-row strong {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact-branch-card__info-row address,
+.contact-branch-card__info-row span,
+.contact-branch-card__info-row a {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-style: normal;
+  text-decoration: none;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.contact-branch-card__info-row a:hover {
+  color: var(--color-primary);
+}
+
+.contact-branch-card__stars {
+  color: var(--color-secondary) !important;
+  font-size: 1rem !important;
+  letter-spacing: 2px;
+}
+
+.contact-branch-card__closed {
+  color: var(--color-text-light) !important;
+  font-size: 0.82rem !important;
+}
+
+/* Map embed */
+.contact-branch-card__map {
+  margin: 1.5rem 1.75rem 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1.5px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.contact-branch-card__map iframe {
+  display: block;
+  width: 100%;
+}
+
+[data-theme="dark"] .contact-branch-card__map {
+  border-color: rgba(139,92,246,0.2);
+}
+
+/* Actions */
+.contact-branch-card__actions {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* ============================================================
+   CONTACT — CTA SECTION
+   ============================================================ */
+.contact-cta-section {
+  background: var(--color-bg-section);
+  padding: var(--section-py) 0;
+}
+
+.contact-cta-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Enquiry cards */
+.contact-enquiry__card {
+  background: linear-gradient(135deg, #FFF5EE, #FFE8DC);
+  border-radius: var(--radius-card);
+  padding: 2.25rem;
+  border: 1.5px solid rgba(255,123,84,0.15);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-enquiry__card--green {
+  background: linear-gradient(135deg, #F0FBF2, #D6F5DC);
+  border-color: rgba(107,203,119,0.2);
+}
+
+[data-theme="dark"] .contact-enquiry__card {
+  background: linear-gradient(135deg, #1A1724, #15151F);
+  border-color: rgba(139,92,246,0.2);
+}
+
+[data-theme="dark"] .contact-enquiry__card--green {
+  background: linear-gradient(135deg, #0F1A12, #111F14);
+  border-color: rgba(107,203,119,0.15);
+}
+
+.contact-enquiry__icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.contact-enquiry__card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+.contact-enquiry__card p {
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 820px) {
+  .contact-branches-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-cta-section__grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-branch-card__info {
+    padding: 1.25rem 1.25rem 0;
+  }
+  .contact-branch-card__map {
+    margin: 1.25rem 1.25rem 0;
+  }
+  .contact-branch-card__actions {
+    padding: 1.25rem;
+    flex-direction: column;
+  }
+  .contact-branch-card__actions .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .contact-quick-bar__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-quick-bar__inner .btn {
+    text-align: center;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,313 @@
+.footer {
+  background: #1e1e2e;
+  color: #e0e0e0;
+  padding-top: 4rem;
+  margin-top: 0;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 1.4fr 1.1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* --- Brand --- */
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.footer__logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  margin-left: 0.25rem;
+}
+
+.footer__logo-main {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.footer__logo-sub {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.03em;
+}
+
+.footer__desc {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.93rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.footer__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.footer__stars {
+  color: var(--color-secondary);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* --- Columns --- */
+.footer__col-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.footer__col nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer__link {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  padding: 0.15rem 0;
+}
+
+.footer__link:hover { color: var(--color-primary-light); }
+
+/* --- Branches column --- */
+.footer__branches {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer__branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer__branch:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.footer__branch-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--color-primary-light);
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer__address {
+  font-style: normal;
+  margin-bottom: 0.3rem;
+}
+
+.footer__address p {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.88rem;
+  text-decoration: none;
+  padding: 0.2rem 0;
+  transition: color var(--transition-fast);
+}
+
+.footer__contact-item:hover { color: var(--color-primary-light); }
+
+.footer__hours {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.footer__hours-day {
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.footer__hours-time {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.88rem;
+}
+
+.footer__hours-closed { color: rgba(255,255,255,0.35); }
+
+.footer__map-btn {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* --- Bottom --- */
+.footer__bottom {
+  background: rgba(0,0,0,0.2);
+  padding: 1.25rem 0;
+}
+
+.footer__bottom .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer__bottom p {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.83rem;
+}
+
+/* Mobile bottom action bar spacer */
+@media (max-width: 900px) {
+  .footer {
+    padding-bottom: 5rem; /* space for action bar */
+  }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer__bottom .container { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================================
+   DARK THEME — Footer
+   The footer is already dark (1e1e2e); in dark mode, deepen it
+   to match the black + purple design system.
+   ============================================================ */
+[data-theme="dark"] .footer {
+  background: #080808;
+  border-top: 1px solid rgba(139,92,246,0.15);
+}
+
+[data-theme="dark"] .footer__inner {
+  border-bottom-color: rgba(139,92,246,0.1);
+}
+
+[data-theme="dark"] .footer__branch {
+  border-bottom-color: rgba(139,92,246,0.1);
+}
+
+[data-theme="dark"] .footer__logo-sub {
+  color: #A855F7;
+}
+
+[data-theme="dark"] .footer__branch-name {
+  color: #A855F7;
+}
+
+[data-theme="dark"] .footer__map-btn {
+  background: linear-gradient(135deg, #7C3AED, #A855F7);
+}
+
+[data-theme="dark"] .footer__bottom {
+  background: rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   DOMINOVA DEVELOPER CREDIT
+   ============================================================ */
+.footer__credit {
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.footer__credit-text {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.footer__credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer__credit-link:hover {
+  opacity: 0.8;
+}
+
+.footer__credit-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer__credit-ig-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* Mobile: ensure floating buttons don't cover the credit */
+@media (max-width: 900px) {
+  .footer__credit {
+    padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Dark theme */
+[data-theme="dark"] .footer__credit {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .footer__credit-name {
+  color: rgba(255, 255, 255, 0.75);
+}
